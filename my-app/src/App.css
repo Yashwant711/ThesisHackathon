@@ -1,0 +1,433 @@
+:root {
+  --primary-color: #2563eb;       /* Royal Blue */
+  --primary-hover: #1d4ed8;
+  --bg-color: #f8fafc;            /* Light Gray Blue bg */
+  --card-bg: #ffffff;
+  --text-dark: #1e293b;
+  --text-gray: #64748b;
+  --accent-green: #10b981;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  width: 100vw;
+  min-height: 100vh
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.app-header {
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+}
+
+.admin-link {
+  background-color: transparent;
+  border: 2px solid var(--text-dark); /* Made border thicker */
+  color: var(--text-dark);            /* Explicit text color */
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.admin-link:hover {
+  background-color: var(--text-dark);
+  color: white;
+}
+
+/* --- Main Layout --- */
+.main-content {
+  flex: 1;
+  width: 100%;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  padding: 2rem;
+  
+  display: flex;
+  flex-direction: column; /* Default to stack (Mobile) */
+  gap: 3rem;
+}
+
+/* --- User Section (Left Side) --- */
+.user-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hero-action {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.find-ride-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  border: none;
+  padding: 2rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  text-align: center;
+}
+
+.find-ride-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+
+.find-ride-btn:active {
+  transform: translateY(0);
+}
+
+.find-ride-btn.active {
+  background: var(--text-dark);
+}
+
+/* --- Driver List (Results) --- */
+.driver-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.driver-card {
+  background: white;
+  border: 1px solid #e0e0e0; /* Subtle border */
+  border-radius: 12px;       /* Modern rounded corners */
+  padding: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.driver-card:active {
+  transform: scale(0.98); /* Slight click effect */
+  background-color: #f8f9fa;
+}
+
+.driver-card:hover {
+  border-color: var(--primary-color);
+  transform: translateX(4px);
+}
+
+/* Layout for Name vs Details */
+.driver-summary {
+  display: flex;
+  flex-direction: column; /* Stack name on top of details */
+  gap: 8px;
+}
+
+.driver-meta {
+  display: flex;
+  justify-content: space-between; /* Pushes Badge to left, Location to right */
+  align-items: center;
+}
+
+.driver-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase; /* Looks professional for names */
+}
+
+/* Badge Styling */
+.driver-type.badge {
+  background-color: #e3f2fd; /* Light Blue background */
+  color: #1565c0;            /* Dark Blue text */
+  padding: 4px 10px;
+  border-radius: 20px;       /* Pill shape */
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* .badge {
+  background-color: #eff6ff;
+  color: var(--primary-color);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+} */
+
+/* Location Styling */
+.driver-loc {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.driver-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.call-btn {
+  background-color: var(--accent-green);
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+}
+
+/* --- Driver Instructions (Right Side) --- */
+.driver-instructions {
+  width: 100%;
+}
+
+.instruction-card {
+  background: #1e293b; /* Dark Slate */
+  color: white;
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  height: 100%; /* Fill height if needed */
+}
+
+.instruction-card h2 {
+  color: var(--accent-green);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.tagline {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+/* .sms-steps p { margin-bottom: 1rem; line-height: 1.5; }
+.sms-steps strong { color: #fff; }
+
+.sms-steps ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+
+.sms-steps li {
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-green);
+  font-family: 'Courier New', monospace;
+} */
+
+.sms-number-box {
+  background: var(--accent-green);
+  color: #1e293b;
+  padding: 0.75rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.command-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.command-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.instruction-text {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.sms-bubble {
+  background: #334155; /* Slightly lighter than card bg */
+  padding: 0.8rem 1rem;
+  border-radius: 0 12px 12px 12px; /* Chat bubble look */
+  border-left: 4px solid var(--accent-green);
+  color: #fff;
+}
+
+.sms-bubble code {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.example-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Add a Search Icon using a background image (No extra library needed) */
+.location-search-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' /%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 16px center; /* Position icon inside left */
+  background-size: 20px 20px;
+}
+
+/* Container: Now uses Flexbox to align Input and Button */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between input and button */
+  
+  margin-bottom: 24px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Input Field: Modified to share space */
+.location-search-input {
+  flex: 1; /* Takes up all remaining width */
+  padding: 14px 20px;
+  padding-left: 48px;
+  
+  font-size: 16px;
+  color: #333;
+  background-color: #ffffff;
+  
+  border: 1px solid #e2e8f0;
+  border-radius: 50px;
+  outline: none;
+  
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+              
+  transition: all 0.2s ease-in-out;
+  
+  /* Background Icon */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' /%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 16px center;
+  background-size: 20px 20px;
+}
+
+/* Sort Button: visually matching the input */
+.sort-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Space between icon and text */
+  
+  padding: 14px 24px; /* Matches input height */
+  font-size: 16px;
+  font-weight: 500;
+  color: #555;
+  background-color: #ffffff;
+  cursor: pointer;
+  
+  border: 1px solid #e2e8f0;
+  border-radius: 50px;
+  outline: none;
+  
+  /* Same shadow as input for consistency */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover Effects */
+.location-search-input:focus,
+.sort-button:hover {
+  border-color: #3b82f6; /* Brand Blue */
+  transform: translateY(-1px); /* Subtle lift */
+  box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.1), 
+              0 2px 4px -1px rgba(59, 130, 246, 0.06);
+}
+
+/* Active/Click State for Button */
+.sort-button:active {
+  transform: translateY(0px);
+  background-color: #f8fafc;
+}
+
+.location-search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Placeholder Text Color */
+.location-search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- DESKTOP VIEW --- */
+@media (min-width: 1024px) {
+  .main-content {
+    flex-direction: row;
+    align-items: flex-start; /* Aligns items to top */
+    justify-content: center;
+    padding-top: 4rem;
+    gap: 4rem; /* More space between columns */
+  }
+
+  .user-section {
+    flex: 3; /* Takes 60% approx */
+  }
+
+  .driver-instructions {
+    flex: 2; /* Takes 40% approx */
+    position: sticky;
+    top: 6rem; /* Stays visible while scrolling list */
+  }
+
+  .find-ride-btn {
+    font-size: 2rem; /* Bigger button on desktop */
+    padding: 3rem;
+  }
+}
